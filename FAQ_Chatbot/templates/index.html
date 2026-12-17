@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI FAQ Chatbot - CodeAlpha Internship Task 2</title>
+    <!-- Google Fonts for professional Inter typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for modern aesthetic indicators -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to our static stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Displays internship info, stats, and question tags -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="internship-badge">Task 2 - Intermediate</div>
+                <div class="logo">
+                    <i class="fa-solid fa-brain logo-icon"></i>
+                    <h2>CodeAlpha AI</h2>
+                </div>
+                <p class="project-title">FAQ Chatbot Platform</p>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3><i class="fa-solid fa-folder-open"></i> FAQ Categories</h3>
+                    <ul class="categories-list">
+                        <li class="category-item active" data-category="all">
+                            <span class="dot text-indigo">●</span> All Topics <span class="badge">25</span>
+                        </li>
+                        <li class="category-item" data-category="Python">
+                            <span class="dot text-emerald">●</span> Python Basics <span class="badge">5</span>
+                        </li>
+                        <li class="category-item" data-category="AI">
+                            <span class="dot text-amber">●</span> Artificial Intelligence <span class="badge">5</span>
+                        </li>
+                        <li class="category-item" data-category="NLP">
+                            <span class="dot text-rose">●</span> Natural Language <span class="badge">9</span>
+                        </li>
+                        <li class="category-item" data-category="Flask">
+                            <span class="dot text-violet">●</span> Flask Framework <span class="badge">3</span>
+                        </li>
+                        <li class="category-item" data-category="Math">
+                            <span class="dot text-sky">●</span> Mathematics & ML <span class="badge">1</span>
+                        </li>
+                        <li class="category-item" data-category="Web Dev">
+                            <span class="dot text-indigo">●</span> Web Development <span class="badge">2</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section tech-stack">
+                    <h3><i class="fa-solid fa-code"></i> Backend Stack</h3>
+                    <div class="tags">
+                        <span class="tag"><i class="fab fa-python"></i> Python 3</span>
+                        <span class="tag"><i class="fas fa-leaf"></i> Flask</span>
+                        <span class="tag"><i class="fas fa-network-wired"></i> NLTK</span>
+                        <span class="tag"><i class="fas fa-chart-line"></i> TF-IDF</span>
+                        <span class="tag"><i class="fas fa-compass"></i> Cosine Similarity</span>
+                        <span class="tag"><i class="fas fa-microchip"></i> Scikit-Learn</span>
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <p class="author">Submitter: <strong>Nithyasree P</strong></p>
+                    <p class="role">Python & AI Intern</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="status-indicator"></span>
+                    </div>
+                    <div>
+                        <h1>AlphaBot</h1>
+                        <p class="subtitle">NLP-Powered Assistant • Online</p>
+                    </div>
+                </div>
+                <!-- Chat actions -->
+                <div class="header-actions">
+                    <button id="clear-chat-btn" title="Clear Conversation" class="action-btn">
+                        <i class="fa-solid fa-trash-can"></i> Clear Chat
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat message logs -->
+            <div id="chat-messages" class="chat-messages">
+                <!-- Initial Welcome Message from Admin/Bot -->
+                <div class="message bot-message fade-in">
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-bubble">
+                        <div class="message-header">
+                            <span class="sender-name">AlphaBot</span>
+                            <span class="message-time" id="welcome-time">09:00 AM</span>
+                        </div>
+                        <p>Hello! I am <strong>AlphaBot</strong>, your intelligent CodeAlpha assistant. I understand queries using <strong>TF-IDF Vectorization</strong> and <strong>Cosine Similarity</strong> on top of custom <strong>NLTK NLP preprocessing</strong>.</p>
+                        <p>Ask me anything regarding Python programming, NLP tokenization, stopwords, TF-IDF vector models, or Flask operations!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner (Hidden by default, triggered on network submits) -->
+            <div id="chat-loading" class="chat-loading-placeholder hidden">
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <p>AlphaBot is computation-matching similarity...</p>
+            </div>
+
+            <!-- Predefined interactive chips grid -->
+            <div class="suggestions-container">
+                <p class="suggestions-label"><i class="fa-regular fa-lightbulb"></i> Try asking these queries:</p>
+                <div id="suggestions-grid" class="suggestions-grid">
+                    <!-- Suggested QAs will be injected dynamically by standard client script based on database -->
+                    <button class="suggest-chip">What is Python?</button>
+                    <button class="suggest-chip">What is Tokenization?</button>
+                    <button class="suggest-chip">Explain TF-IDF</button>
+                    <button class="suggest-chip">How does Flask work?</button>
+                </div>
+            </div>
+
+            <!-- Chat inputs footer -->
+            <footer class="chat-footer">
+                <form id="chat-form" class="chat-input-container">
+                    <input 
+                        type="text" 
+                        id="user-input" 
+                        placeholder="Type your question here (e.g., How does TF-IDF chatbot calculate similarity?)..." 
+                        required 
+                        autocomplete="off"
+                        maxlength="150"
+                    />
+                    <button type="submit" class="send-btn" id="send-button" title="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Script references -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

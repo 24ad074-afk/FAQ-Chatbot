@@ -1,0 +1,6 @@
+{
+  "name": "FAQ Chatbot Submission Portal",
+  "description": "An interactive CodeAlpha AI Internship Task 2 dashboard containing the working FAQ chatbot, Python Flask source code viewer, step-by-step documentation, and viva-ready interview guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
