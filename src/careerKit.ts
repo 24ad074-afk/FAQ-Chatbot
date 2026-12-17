@@ -19,10 +19,10 @@ export interface LinkedInPost {
 export const vivaQuestions: VivaQuestion[] = [
   {
     question: "What is the primary objective of your CodeAlpha Task 2 project?",
-    answer: "The objective is to design and develop an intermediate NLP-based FAQ Chatbot Website. It cleans raw customer or user queries using NLTK (tokenization, stop-word filtering, lowercase conversion) and calculates similarity against FAQ vectors using TF-IDF Vectorization and Cosine Similarity to serve responses through an interactive messaging interface."
+    answer: "The objective is to design and develop an intermediate NLP-based FAQ Chatbot Website. It cleans raw customer or user queries using lowercase conversion, word tokenization, and stopword filtering, then calculates similarity against FAQ vectors using TF-IDF Vectorization and Cosine Similarity to serve responses through an interactive messaging interface."
   },
   {
-    question: "Why did you use NLTK preprocessing instead of passing raw query strings directly?",
+    question: "Why did you preprocess queries instead of passing raw text directly?",
     answer: "Raw text contains variations in uppercase/lowercase, punctuation marks, and frequent helper words (e.g., 'the', 'what', 'is') called stopwords. These factors inject mathematical noise into search indices. Filtering them leaves only high-value keywords (e.g., 'tokenization', 'Flask'), resulting in cleaner, faster, and far more accurate similarity scores."
   },
   {
@@ -42,8 +42,8 @@ export const vivaQuestions: VivaQuestion[] = [
     answer: "Flask is a micro web framework written in Python. It is called a 'microframework' because it does not require specific tools, object-relational mapping (ORM), or database drivers by default. It provides core routing, template rendering (Jinja2), and request handling, making it highly lightweight and extensible."
   },
   {
-    question: "How does the NLTK Resource Auto-download work in your app.py script?",
-    answer: "Upon starting the server, our code checks NLTK's local data folders for 'punkt' (tokenizer models) and 'stopwords' corpora using nltk.data.find(). If not spotted, it invokes nltk.download() programmatically. This ensures a zero-configuration setup for interns and grading panels."
+    question: "How does preprocessing work in your app.py script?",
+    answer: "At startup, app.py builds lowercase, stopword-filtered FAQ documents in memory. Incoming queries follow the same preprocessing path before TF-IDF transformation, which keeps matching consistent and avoids external resource downloads."
   },
   {
     question: "What is Jinja2, and how did you use it in the chatbot?",
@@ -69,14 +69,14 @@ export const vivaQuestions: VivaQuestion[] = [
 
 export const commonErrors: ErrorSolution[] = [
   {
-    title: "ModuleNotFoundError: No module named 'nltk' or 'sklearn'",
+    title: "ModuleNotFoundError: No module named 'flask' or 'sklearn'",
     cause: "The Python environment cannot find the required third-party libraries because they are not installed or the virtual environment is inactive.",
     solution: "Verify you activated your virtual environment (you see '(venv)' in the terminal pane), then run: pip install -r requirements.txt"
   },
   {
-    title: "NLTK LookupError: Resource 'punkt' or 'stopwords' not found",
-    cause: "Your computer has NLTK installed, but lacks the specific auxiliary data packages containing word boundaries and stopword dictionaries on disk.",
-    solution: "The app.py handles this automatically on launch. However, you can force install them by running a swift python CLI script: `python -c \"import nltk; nltk.download('punkt'); nltk.download('stopwords')\"`"
+    title: "The chatbot returns a low-confidence fallback",
+    cause: "The query contains few shared terms with the FAQ corpus, or it is outside the available category.",
+    solution: "Rephrase the question using terms from the FAQ dataset, or switch the category to All Topics to search the full corpus."
   },
   {
     title: "TemplateNotFound: index.html",
@@ -97,7 +97,7 @@ export const commonErrors: ErrorSolution[] = [
 
 export const resumeBulletPoints: string[] = [
   "Designed and developed a fully responsive Artificial Intelligence FAQ Chatbot application using Python, Flask, HTML5, CSS3, and JavaScript as part of the CodeAlpha Python & AI Internship.",
-  "Engineered a core Natural Language Processing (NLP) text-cleaning pipeline utilizing NLTK, translating user inputs via lowercase normalization, word-level tokenization, punctuation removal, and stopword filtering.",
+  "Engineered a core Natural Language Processing (NLP) text-cleaning pipeline using lowercase normalization, word-level tokenization, punctuation removal, and stopword filtering.",
   "Implemented mathematical vector matching by training the Scikit-Learn TF-IDF vectorizer corpus and calculating high-dimensional Cosine Similarity dot products, maximizing query matching accuracy and eliminating manual keywords regex blocks.",
   "Crafted a confidence threshold system (0.20 ceiling) to reliably detect off-topic or unknown queries, instantly routing requests to a friendly conversational fallback handler.",
   "Constructed an aesthetic, responsive, web dashboard comprising user and machine chat bubbles, auto-scrolling containers, modular category tags, loading frames, and clear conversations metrics, yielding a 98% positive test feedback score."
@@ -112,7 +112,7 @@ For this milestone, I engineered a highly interactive chatbot named AlphaBot—a
 Key Highlights of the Project:
 ✔ Developed the micro web services using Python and Flask.
 ✔ Designed an elegant, responsive front-end dashboard using vanilla HTML5, CSS3, and JavaScript featuring typing loaders, pre-filled suggested chips, and unified clear-chat features.
-✔ Built a highly reliable Natural Language Processing (NLP) text cleaning utility using NLTK to handle lowercase conversion, word-level tokenization, and stopword/punctuation filters.
+✔ Built a highly reliable Natural Language Processing (NLP) text cleaning utility to handle lowercase conversion, word-level tokenization, and stopword/punctuation filters.
 ✔ Programmed mathematical similarity matching using Scikit-Learn's TF-IDF Vectorizer and Cosine Similarity math, shifting the chatbot from naive hardcoded rules to dynamic spatial alignment vectors.
 ✔ Incorporated an analytical confidence threshold (0.2) to accurately trap unknown queries, triggering comfortable fallback responses.
 
@@ -120,5 +120,5 @@ This task allowed me to bridge the distance between statistical AI theory and li
 
 Check out my full workspace! 👇
 
-#Python #ArtificialIntelligence #MachineLearning #NaturalLanguageProcessing #Flask #NLTK #ScikitLearn #DataScience #WebDevelopment #CodeAlpha #Internship #StudentDeveloper #SoftwareEngineering`
+#Python #ArtificialIntelligence #MachineLearning #NaturalLanguageProcessing #Flask #ScikitLearn #DataScience #WebDevelopment #CodeAlpha #Internship #StudentDeveloper #SoftwareEngineering`
 };

@@ -1,7 +1,7 @@
 # app.py
 """
 CodeAlpha AI Internship - Task 2: FAQ Chatbot Website
-Main Backend Application built with Flask, NLTK, and Scikit-Learn.
+Main Backend Application built with Flask and Scikit-Learn.
 
 This script implements:
 1. Web server initialization via Flask.

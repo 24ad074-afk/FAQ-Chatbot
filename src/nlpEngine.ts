@@ -2,7 +2,7 @@
 /**
  * Dynamic Client-Side Natural Language Processing Engine
  * 
- * Replicates the complete Python scikit-learn & NLTK stack in pure TypeScript:
+ * Replicates the Python Scikit-Learn text matching stack in pure TypeScript:
  * 1. Tokenizes inputs (lowercase + word boundary parser).
  * 2. Filters out common English stopwords (similar to nltk.corpus.stopwords).
  * 3. Builds a statistical Document Vocabulary corpus from the FAQ list.

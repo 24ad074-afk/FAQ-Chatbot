@@ -6,11 +6,19 @@
 
 ---
 
+## Screenshots
+
+| Chatbot sandbox | Source code explorer | Viva interview kit |
+|---|---|---|
+| ![Chatbot sandbox](../assets/chatbot-sandbox.png) | ![Source code explorer](../assets/source-code.png) | ![Viva interview kit](../assets/viva-kit.png) |
+
+---
+
 ## 📌 Project Overview
 This project is a modern, fully responsive **FAQ Chatbot Website** built as part of **CodeAlpha AI Internship Task 2**. It delivers a highly interactive chatbot assistant called **AlphaBot** capable of parsing user queries using **Natural Language Processing (NLP)** and retrieving the most relevant answers from a database of 25 structured technical FAQs.
 
 Unlike hardcoded pattern-matching bots, **AlphaBot** leverages mathematical vector spaces:
-1. **Text Preprocessing (via NLTK)**: Converts queries to lowercase, tokenizes sentences, filters out common english stopwords, and eliminates punctuation.
+1. **Text Preprocessing**: Converts queries to lowercase, tokenizes words, filters out common English stopwords, and eliminates punctuation.
 2. **TF-IDF Vectorization (via Scikit-Learn)**: Translates clean texts into weighted word-importance arrays.
 3. **Cosine Similarity**: Mathematically measures the angular proximity between the user's vector and the FAQ vectors to select the absolute best fit.
 4. **Confidence Threshold & Fallback**: Returns a friendly fallback response if the highest match falls below `0.20` similarity, protecting against irrelevant text.

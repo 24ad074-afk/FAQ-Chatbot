@@ -50,7 +50,7 @@ export default function App() {
   const [messages, setMessages] = useState<LocalMessage[]>([
     {
       sender: 'bot',
-      text: "Hello! I am **AlphaBot**, your intelligent CodeAlpha assistant. I understand queries using **TF-IDF Vectorization** and **Cosine Similarity** on top of custom **NLTK NLP preprocessing**.\n\nAsk me anything regarding Python programming, NLP tokenization, stopwords, TF-IDF vector models, or Flask operations!",
+      text: "Hello! I am **AlphaBot**, your intelligent CodeAlpha assistant. I understand queries using **TF-IDF Vectorization** and **Cosine Similarity** on top of custom text preprocessing.\n\nAsk me anything regarding Python programming, NLP tokenization, stopwords, TF-IDF vector models, or Flask operations!",
       timestamp: getFormattedTime()
     }
   ]);
@@ -145,7 +145,7 @@ export default function App() {
       setMessages([
         {
           sender: 'bot',
-          text: "Let's start fresh! Ask me anything regarding Python variables, NLTK cleaning, TF-IDF weights, or Flask configurations.",
+          text: "Let's start fresh! Ask me anything regarding Python variables, text cleaning, TF-IDF weights, or Flask configurations.",
           timestamp: getFormattedTime()
         }
       ]);
@@ -206,7 +206,7 @@ export default function App() {
           {/* Download Project Guide */}
           <button
             onClick={() => {
-              const guide = `# CodeAlpha FAQ Chatbot\n\n## Run locally\n\ncd FAQ_Chatbot\npython -m venv venv\nvenv\\\\Scripts\\\\activate\npip install -r requirements.txt\npython app.py\n\nOpen http://127.0.0.1:5000\n\n## Features\n- NLTK text preprocessing\n- TF-IDF vector matching\n- Cosine similarity ranking\n- Friendly fallback responses\n- Category-aware FAQ filtering\n`;
+              const guide = `# CodeAlpha FAQ Chatbot\n\n## Run locally\n\ncd FAQ_Chatbot\npython -m venv venv\nvenv\\\\Scripts\\\\activate\npip install -r requirements.txt\npython app.py\n\nOpen http://127.0.0.1:5000\n\n## Features\n              - Text preprocessing\n- TF-IDF vector matching\n- Cosine similarity ranking\n- Friendly fallback responses\n- Category-aware FAQ filtering\n`;
               const blob = new Blob([guide], { type: 'text/plain;charset=utf-8' });
               const url = URL.createObjectURL(blob);
               const anchor = document.createElement('a');
@@ -346,7 +346,7 @@ export default function App() {
                 </div>
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs font-medium">
-                    <span className="text-slate-500">NLTK Preprocessing</span>
+                    <span className="text-slate-500">Text Preprocessing</span>
                     <span className="text-indigo-600">Active</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-100 rounded-full">
@@ -565,7 +565,7 @@ export default function App() {
                     <div className="p-3 bg-indigo-50/50 border border-indigo-100/60 rounded-xl">
                       <div className="flex items-center gap-1.5 text-xs text-indigo-700 font-bold mb-1">
                         <span className="w-5 h-5 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[10px]">1</span>
-                        <span>NLTK Tokenizer Filtering</span>
+                        <span>Text Token Filtering</span>
                       </div>
                       <p className="text-[11px] text-slate-500 leading-relaxed">Strips punctuation, lowers capitalization casing, and deletes stopwords (e.g., "what is a"). Only retains rare lexical cores.</p>
                     </div>
@@ -852,7 +852,7 @@ export default function App() {
                     </div>
                     <div>
                       <h2 className="text-xl font-bold text-slate-800 tracking-tight">Troubleshooting & Error Directory</h2>
-                      <p className="text-xs text-slate-500 mt-0.5 font-medium">A compilation of common issues students encounter while compiling Flask + NLTK code locally, with direct solutions.</p>
+                      <p className="text-xs text-slate-500 mt-0.5 font-medium">A compilation of common issues encountered while running the Flask chatbot locally, with direct solutions.</p>
                     </div>
                   </div>
 
